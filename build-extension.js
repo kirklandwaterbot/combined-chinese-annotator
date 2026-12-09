@@ -11,6 +11,7 @@ const WEB_EXT = path.join(ROOT, "node_modules", "web-ext", "bin", "web-ext.js");
 
 const EXCLUDED_ROOT_ENTRIES = new Set([
   ".claude",
+  ".github",
   ".extension-build",
   ".git",
   ".gitignore",
@@ -32,6 +33,7 @@ const EXCLUDED_ROOT_ENTRIES = new Set([
   "popup.css",
   "popup.html",
   "popup.js",
+  "scripts",
   "source-code.zip",
   "SOURCES.md",
   "split-data.js",
@@ -49,6 +51,8 @@ const CHROME_IGNORE_FILES = [
   "tests",
   "node_modules",
   ".claude",
+  ".github",
+  "scripts",
   "new.png",
   "popup.html",
   "popup.js",

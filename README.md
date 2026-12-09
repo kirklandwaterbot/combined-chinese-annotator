@@ -2,19 +2,20 @@
 
 [Terms of Service](https://kirklandwaterbot.github.io/combined-chinese-annotator/terms.html) · [Privacy Policy](https://kirklandwaterbot.github.io/combined-chinese-annotator/PRIVACY.html)
 
-Combined Chinese Annotator 0.2.4 is a local-first Firefox, Chrome, and Microsoft Edge extension for reading and learning Chinese. It adds Pinyin, Jyutping, English glosses, HSK labels, dictionary lookup, saved contexts, review, speech, and stroke practice. Annotation and learning data remain local. Speech can use local/browser voices or an optional user-configured Azure Speech resource.
+Combined Chinese Annotator <!--@version-->0.2.4<!--/@--> is a local-first Firefox, Chrome, and Microsoft Edge extension for reading and learning Chinese. It adds Pinyin, Jyutping, English glosses, HSK labels, dictionary lookup, saved contexts, review, speech, and stroke practice. Annotation and learning data remain local. Speech can use local/browser voices or an optional user-configured Azure Speech resource.
 
+<!--@@whats-new-->
 ## What is new in 0.2.4
 
-- Added Azure Neural speech as the default engine in Firefox with per-language voices, explicit configuration, test controls, and privacy-safe diagnostic logs. It sends nothing until the user supplies a key and requests speech.
-- Added a compact 20-by-20 high-resolution quick-action icon and menu beside selected text; scrolling dismisses it until text is selected again.
-- Clarified Reader speech with an explicit Cantonese, Mandarin, or English selector, language-labelled playback controls, live playback status, and valid Pause/Resume/Stop states.
-- Made dictionary windows freely draggable within the browser viewport and replaced the ambiguous Listen action with explicit Cantonese, Mandarin, and English-definition playback choices.
-- Added editable selected-text read-aloud shortcuts: `Ctrl+Alt+C` for Cantonese, `Ctrl+Alt+M` for Mandarin, and `Ctrl+Alt+E` for English definitions. Change or reset them in the Speech settings.
-- Added a default-on copied-text bridge for Google Docs, Slides, Sheets, and Microsoft Office web editors, whose canvas selections are hidden from Firefox extensions.
-- Improved stroke-order loading and diagnostics, kept the active character selected when switching Simplified/Traditional, and fixed dark-mode speed labels.
-- Made page actions recover immediately after an extension reload instead of requiring a delay.
-- Removed the unsupported Firefox Android manifest ID that caused a temporary-install warning.
+- Fixed copied Chinese text in Google/Office editors being sent directly to the English voice; the English command now resolves and speaks its English definitions first, with dedicated diagnostic events when lookup succeeds or fails.
+- Made copied-text detection resilient when Google editors swallow the normal `copy` event: the extension now also records the `Ctrl+C` keyboard signal and has a Chinese-only clipboard fallback that rejects stale non-Chinese clipboard content.
+- Allowed the explicit English read-aloud command to speak copied English text when Google suppresses its copy signal; Chinese-only protection remains in place for Mandarin, Cantonese, Reader, and stroke-order actions.
+- Added the 20-by-20 PinJyut quick-action logo to Google/Office canvas selections: it appears from the editor selection/copy signal, anchors near the selection pointer, and attempts to copy the hidden editor selection before running an action.
+- Added cross-frame F12 diagnostics for the Google/Office selection logo, including listener delivery, selection state, pointer anchor, overlay availability, rendered visibility and dimensions, copy signals, and explicit skip reasons without logging selected or copied text.
+- Added a DOM-visible `cross-frame-v2` diagnostic revision marker and made the established general Google/Office diagnostic event emit the selection-logo report too, so stale or inactive content scripts can be identified directly.
+<!--/@@-->
+
+See [CHANGELOG.md](CHANGELOG.md) for every release.
 
 ## Highlights from 0.2.1
 
@@ -26,7 +27,7 @@ Combined Chinese Annotator 0.2.4 is a local-first Firefox, Chrome, and Microsoft
 - The popup includes searchable New, Due, Learning, Known, and All word views plus offline review with `1`–`4` ratings and undo.
 - Reader mode, sentence navigation, speech rate/pitch controls, and word-boundary highlighting are included.
 - Complete backup/restore, CSV/TSV preview/import, richer Anki/TSV export, and hostname-based site profiles replace the older settings-only backup and disabled-site list.
-- Stroke data is encoded into 64 on-demand binary shards. All 9,574 source characters are retained and round-trip tested; decoded characters are cached individually.
+- Stroke data is encoded into <!--@stroke-shards-->64<!--/@--> on-demand binary shards. All <!--@stroke-characters-->9,574<!--/@--> source characters are retained and round-trip tested; decoded characters are cached individually.
 
 Difficulty-aware/HSK-threshold hiding and frequency indicators are intentionally not included.
 
@@ -40,7 +41,7 @@ Microsoft Edge: open `edge://extensions`, enable **Developer mode**, choose **Lo
 
 ## Azure Neural speech in Firefox
 
-Firefox does not expose Windows Narrator-only natural voices through the Web Speech API. Azure is the default selected engine and provides `en-US-JennyNeural`, `zh-CN-XiaochenNeural`, and `zh-HK-HiuGaaiNeural`. It remains inactive until a key is configured, and these voices can use the Azure F0 neural text-to-speech allowance.
+Firefox does not expose Windows Narrator-only natural voices through the Web Speech API. Azure is the default selected engine and provides <!--@voice-en-->`en-US-JennyNeural`<!--/@-->, <!--@voice-zh-cn-->`zh-CN-XiaochenNeural`<!--/@-->, and <!--@voice-zh-hk-->`zh-HK-HiuGaaiNeural`<!--/@-->. It remains inactive until a key is configured, and these voices can use the Azure F0 neural text-to-speech allowance.
 
 1. Create an Azure AI Speech resource and copy its key and region from **Keys and Endpoint**.
 2. Reload the temporary extension after rebuilding it.
@@ -85,7 +86,7 @@ For a dedicated cross-frame selection-logo report, run:
     document.documentElement.dataset.caSelectionLogoDiagnosticsRevision
     document.dispatchEvent(new Event("ca-google-office-selection-diagnostics"))
 
-The first line must return `cross-frame-v2`; `undefined` means the updated content script is not active in that tab. The established general command, `document.dispatchEvent(new Event("ca-google-office-diagnostics"))`, also emits the same cross-frame logo report. Inspect the `selection-logo-diagnostic-report` entry: it lists every reachable Google editor frame and reports listener delivery, selection state, last pointer anchor, copy signal, overlay creation, hidden/connected state, computed visibility, and rendered dimensions without exposing selected or copied text.
+The first line must return <!--@diagnostics-revision-->`cross-frame-v2`<!--/@-->; `undefined` means the updated content script is not active in that tab. The established general command, `document.dispatchEvent(new Event("ca-google-office-diagnostics"))`, also emits the same cross-frame logo report. Inspect the `selection-logo-diagnostic-report` entry: it lists every reachable Google editor frame and reports listener delivery, selection state, last pointer anchor, copy signal, overlay creation, hidden/connected state, computed visibility, and rendered dimensions without exposing selected or copied text.
 
 ## Mozilla source-review build
 
@@ -94,8 +95,8 @@ The AMO source submission contains readable first-party source plus the pinned r
 Required build environment:
 
 - Operating system: Windows 11 x64 (verified) or Ubuntu 24.04 x64/ARM64.
-- Node.js: exactly 22.14.0, available from https://nodejs.org/download/release/v22.14.0/.
-- npm: exactly 10.9.2, bundled with Node.js 22.14.0.
+- Node.js: exactly <!--@node-->22.14.0<!--/@-->, available from <!--@node-download-->https://nodejs.org/download/release/v22.14.0/<!--/@-->.
+- npm: exactly <!--@npm-->10.9.2<!--/@-->, bundled with Node.js <!--@node-->22.14.0<!--/@-->.
 - No globally installed npm packages, compilers, transpilers, or platform-specific utilities are required.
 - Internet access is needed only for npm ci; all extension data generation is offline from the pinned files included in the source archive.
 
@@ -106,14 +107,14 @@ From the extracted source archive, run:
     npm ci
     npm run build:firefox-review
 
-The first two commands must report v22.14.0 and 10.9.2. Do not run npm update; npm ci installs the exact dependency graph in package-lock.json, including web-ext 8.10.0.
+The first two commands must report v<!--@node-->22.14.0<!--/@--> and <!--@npm-->10.9.2<!--/@-->. Do not run npm update; npm ci installs the exact dependency graph in package-lock.json, including web-ext <!--@web-ext-->8.10.0<!--/@-->.
 
 npm run build:firefox-review executes every technical build step:
 
 1. build-lexicon.js verifies and projects the pinned CC-CEDICT gzip.
-2. build-data.js encodes and round-trip verifies all 9,574 pinned stroke records.
+2. build-data.js encodes and round-trip verifies all <!--@stroke-characters-->9,574<!--/@--> pinned stroke records.
 3. build-extension.js --build-firefox stages manifest.firefox.json as the runtime manifest.json.
-4. Mozilla web-ext creates web-ext-artifacts/combined_chinese_annotator-0.2.4-firefox.zip.
+4. Mozilla web-ext creates <!--@firefox-zip-->web-ext-artifacts/combined_chinese_annotator-0.2.4-firefox.zip<!--/@-->.
 
 First-party JavaScript, HTML, and CSS are copied without transpilation, concatenation, minification, or obfuscation. opencc.js, hanzi-writer.min.js, pinyin-web-engine.js, and annotate-dat.txt are unmodified open-source third-party components documented in THIRD-PARTY.md and SOURCES.md.
 
@@ -122,11 +123,12 @@ Optional verification commands:
     npm test
     npm run lint
 
-For normal development, npm run build:data regenerates data, npm test runs all pure and contract tests, and npm run build produces both browser packages. The distributables are written under web-ext-artifacts/; each runtime ZIP must remain below 38,600,000 bytes.
+For normal development, npm run build:data regenerates data, npm test runs all pure and contract tests, and npm run build produces both browser packages. The distributables are written under web-ext-artifacts/; each runtime ZIP must remain below <!--@max-package-bytes-->38,600,000<!--/@--> bytes.
+
 ## Offline data architecture
 
 - `annotate-dat.txt` and `pinyin-web-engine.js` provide offline Pinyin/Jyutping annotation.
-- `ccedict-glosses-*.json` and `lexicon-data/classifiers.json` are deterministic runtime projections of the pinned CC-CEDICT snapshot. The background boundary returns normalized structured entries.
+- `ccedict-glosses-*.json` and `lexicon-data/classifiers.json` are deterministic runtime projections of the pinned CC-CEDICT snapshot (<!--@cedict-entries-->124,758<!--/@--> entries, dated <!--@cedict-date-->August 4, 2026<!--/@-->). The background boundary returns normalized structured entries.
 - `hsk-data.json` provides bundled HSK labels.
 - `stroke-data/*.bin` contains on-demand opcode/delta-encoded HanziWriter data. The original `hanzi-writer-data.json` remains source-only.
 - User settings stay in extension local storage. Vocabulary, contexts, reviews, and custom dictionary entries stay in the extension's user IndexedDB database.
@@ -138,3 +140,5 @@ Annotation, dictionaries, review, conversion, and stroke practice do not require
 Page text, saved sentences, review history, and optional source URLs remain local to the browser. URL storage is disabled by default. See [PRIVACY.md](PRIVACY.md), [THIRD-PARTY.md](THIRD-PARTY.md), and [SOURCES.md](SOURCES.md).
 
 First-party code is MIT licensed; bundled libraries and datasets retain their respective licenses and attribution.
+
+<sub>Version numbers, data counts, and the release notes on this page are filled in automatically from the source by `scripts/sync-docs.js`.</sub>

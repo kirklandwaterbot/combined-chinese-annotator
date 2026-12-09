@@ -1,6 +1,8 @@
 # Dependencies and source-only data.
 node_modules/
 .claude/
+.github/
+scripts/
 hanzi-writer-data/
 data-sources/
 ccedict-glosses.json
