@@ -12,7 +12,13 @@
                     "build:firefox-review":  "node build-lexicon.js && node build-data.js && node build-extension.js --build-firefox",
                     "build:source-review":  "node build-source-package.js",
                     "build:lexicon":  "node build-lexicon.js",
-                    "verify:package":  "node tests/package-size.test.js"
+                    "verify:package":  "node tests/package-size.test.js",
+                    "docs:sync":  "node scripts/sync-docs.js",
+                    "docs:check":  "node scripts/sync-docs.js --check"
+                },
+    "engines":  {
+                    "node":  "22.14.0",
+                    "npm":  "10.9.2"
                 },
     "devDependencies":  {
                             "web-ext":  "^8.2.0"

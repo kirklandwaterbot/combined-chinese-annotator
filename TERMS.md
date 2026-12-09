@@ -7,7 +7,8 @@ permalink: /terms.html
 # Terms of Service
 
 **Combined Chinese Annotator**  
-Effective date: October 21, 2026
+Effective date: <!--@policy-date-->October 21, 2026<!--/@-->  
+Current extension version: <!--@version-->0.2.4<!--/@-->
 
 These terms describe use of Combined Chinese Annotator, its project website, and its accompanying publisher release tools, maintained by the GitHub account **kirklandwaterbot**.
 
@@ -56,3 +57,5 @@ Updates to these terms will be posted on this page with a revised effective date
 For questions about these terms, use the [project's GitHub issues](https://github.com/kirklandwaterbot/combined-chinese-annotator/issues) or the support contact on the extension's store listing. GitHub issues are public; do not include passwords, API keys, private documents, or other sensitive information.
 
 [Project home](https://kirklandwaterbot.github.io/combined-chinese-annotator/)
+
+<!-- policy-hash: 3ad749812fdb6763 -->

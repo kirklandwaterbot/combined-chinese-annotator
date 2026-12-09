@@ -1,6 +1,12 @@
+---
+layout: default
+title: Privacy Policy — Combined Chinese Annotator
+permalink: /PRIVACY.html
+---
+
 # Privacy Policy — Combined Chinese Annotator
 
-_Last updated: 2026-09-26_
+_Last updated: <!--@policy-date-->December 9, 2026<!--/@--> · Current extension version: <!--@version-->0.2.4<!--/@-->_
 
 Combined Chinese Annotator does not collect, sell, or share personal data with the extension developer. Annotation, dictionary lookup, review, conversion, and stroke practice run locally in the browser. Speech behavior is described below. The extension includes no analytics, trackers, advertising, or cookies.
 
@@ -38,4 +44,10 @@ Google Docs, Slides, Sheets, and Microsoft Office web editors render selections 
 - The extension does not send the page URL, browsing history, saved vocabulary, annotations, or other page content with an Azure speech request.
 - The Azure resource owner controls the Speech resource, billing, retention, and applicable Microsoft terms. Clearing the key in the Speech panel removes it from extension-local storage.
 
-Questions can be directed to the extension's store listing.
+## Changes to this policy
+
+When this policy changes, the updated text is published on this page and the "Last updated" date changes automatically.
+
+Questions can be directed to the extension's store listing or the [project's GitHub issues](https://github.com/kirklandwaterbot/combined-chinese-annotator/issues). GitHub issues are public; do not include keys or other sensitive information.
+
+<!-- policy-hash: 754a49b0aa7bf97a -->
